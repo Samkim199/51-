@@ -1,0 +1,53 @@
+ #include <REGX52.H>
+#include "Delay.h"
+#include "LCD1602.h"
+#include "keyword.h"
+
+unsigned char KeyNum;
+unsigned int Password,Count;
+
+void main()
+{
+	LCD_Init();
+	LCD_ShowString(1,1,"Password:");
+	while(1)
+	{
+		KeyNum=keyword();
+		if(KeyNum)
+		{
+			if(KeyNum<=10)	 
+			{
+				if(Count<4)	 
+				{
+					Password*=10;				 
+					Password+=KeyNum%10;		 
+					Count++;	 
+				}
+				LCD_ShowNum(2,1,Password,4);	 
+			}
+			if(KeyNum==11)	 
+			{
+				if(Password==8158)	 
+				{
+					LCD_ShowString(1,14,"OK ");	 
+					Password=0;		 
+					Count=0;		 
+					LCD_ShowNum(2,1,Password,4);	 
+				}
+				else				 
+				{
+					LCD_ShowString(1,14,"ERR");	 
+					Password=0;		 
+					Count=0;		 
+					LCD_ShowNum(2,1,Password,4);	 
+				}
+			}
+			if(KeyNum==12)	 
+			{
+				Password=0;		 
+				Count=0;		 
+				LCD_ShowNum(2,1,Password,4);	 
+			}
+		}
+	}
+}
